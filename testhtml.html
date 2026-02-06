@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selva Ganesh Sundaramoorthy | Process Engineering Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary: #003366; /* Deep Engineering Blue */
+            --accent: #00a0dc;  /* Trench Cyan */
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            
+            /* Spacing */
+            --container-width: 1000px;
+            --radius: 12px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .btn, .tag {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Animated Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: var(--white);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Technical Grid Background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 160, 220, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 160, 220, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px) translateZ(-200px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 4px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role {
+            font-size: clamp(20px, 4vw, 32px);
+            font-weight: 300;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+        }
+
+        .btn-glow {
+            display: inline-block;
+            padding: 18px 48px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(0, 160, 220, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(0, 160, 220, 0.6);
+            background: #0088bb;
+        }
+
+        /* --- Main Content Layout --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        /* --- Cards & Accordion --- */
+        .card-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card.active {
+            border-left: 5px solid var(--accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            padding: 24px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background: var(--white);
+            user-select: none;
+        }
+
+        .card.active .card-header {
+            background: #f0f9ff;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .check-circle {
+            width: 32px;
+            height: 32px;
+            background: #e0f2fe;
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .card.active .check-circle {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .toggle-icon {
+            color: #94a3b8;
+            transition: transform 0.4s ease;
+        }
+
+        .card.active .toggle-icon {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        /* --- Accordion Content --- */
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--white);
+        }
+
+        .card.active .card-body {
+            max-height: 1000px; /* Arbitrary large height */
+        }
+
+        .content-padding {
+            padding: 0 30px 40px 82px; /* Indented to align with text */
+        }
+
+        /* --- STAR Grid Layout --- */
+        .star-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .star-row {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .star-row:last-child {
+            border-bottom: none;
+            background: #f0fdf4; /* Light green bg for result */
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .star-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: #64748b;
+            width: 80px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .star-text {
+            color: #334155;
+            font-size: 16px;
+        }
+
+        .star-row:last-child .star-label {
+            color: #15803d; /* Green */
+        }
+        
+        .star-row:last-child .star-text {
+            color: #15803d;
+            font-weight: 500;
+        }
+
+        /* --- Requirement Badge Style --- */
+        .req-highlight strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .footer-content h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: background 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-pill:hover {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-padding { padding: 20px 20px 30px 20px; }
+            .card-title-group { gap: 15px; }
+            .check-circle { width: 24px; height: 24px; font-size: 10px; }
+            .card-title { font-size: 16px; }
+            .star-row { flex-direction: column; gap: 5px; }
+            .star-label { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">APPLICATION FOR TRENCH CANADA</span>
+            <h1>Selva Ganesh<br>Sundaramoorthy</h1>
+            <p class="role">Manufacturing Process Engineering Specialist</p>
+            <a href="#requirements" class="btn-glow">Review My Qualifications</a>
+        </div>
+    </header>
+
+    <section class="container" id="requirements">
+        <div class="section-header">
+            <h2>Core Requirements</h2>
+            <p>Direct alignment with your job description</p>
+        </div>
+
+        <div class="card-stack">
+            <div class="card active">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">Bachelor's in Industrial/Mechanical Engineering</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>I hold a <strong>Master's in Mechanical Engineering</strong> from Concordia University and a <strong>Bachelor's in Mechanical Engineering</strong> from SASTRA University. My academic background combines theoretical depth with practical application in industrial settings.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">3+ Years Lean & Six Sigma Experience</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>I bring <strong>5+ years of hands-on experience</strong> implementing Lean and Six Sigma across diverse environments including FGF Brands, Axis Lighting, and Bajaj Auto—exceeding the minimum requirement significantly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">Six Sigma Green Belt Certification</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>Certified <strong>Lean Six Sigma Green Belt (LSSGB)</strong> from Bajaj Auto Ltd. Additionally, I hold certifications as a Lean Specialist (AIGPE), Value Stream Mapping Specialist, and Process Improvement Expert.</p>
+                    </div>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">Microsoft Suite & Data Tools</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>Expert-level proficiency in <strong>Excel (Advanced), Power BI, PowerApps, and Power Automate</strong>. I have successfully built automated workflows and real-time KPI dashboards in previous roles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">SAP / ERP Knowledge</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>Hands-on experience with <strong>SAP EWM</strong> (UAT and implementation at FGF Brands) and deep expertise in <strong>Epicor ERP</strong>, specifically in optimizing MRP processes and pick algorithms.</p>
+                    </div>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">✓</div>
+                        <div class="card-title">Simulation & Programming</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding req-highlight">
+                        <p>Extensive experience in <strong>AnyLogic simulation software</strong> (achieved 91% resource utilization via simulation). Programming skills include <strong>Python, SQL, JavaScript, and Three.js</strong> for digital twins and data analytics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="background-color: #f1f5f9; border-radius: 20px; padding: 60px 40px;">
+        <div class="section-header">
+            <h2>Demonstrating Task Expertise</h2>
+            <p>STAR Method Examples (Situation, Task, Action, Result)</p>
+        </div>
+
+        <div class="card-stack">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">01</div>
+                        <div class="card-title">Practice operational excellence in daily activities</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">Dealer workshops lacked standardized CI practices, causing inconsistent service and inefficiencies.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Deploy TPM using the PQCDSM framework across workshops.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Implemented PQCDSM boards, trained teams on TPM, and embedded Kaizen and standard work protocols.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Won Best Kaizen Award (2019), achieved +18% paid service volume, and sustained a CI culture.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">02</div>
+                        <div class="card-title">Identify bottlenecks & implement solutions</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">A critical scaling bottleneck had persisted for 6 years, limiting throughput and preventing accurate efficiency tracking.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Identify the root cause and remove the constraint permanently.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Conducted component-level time studies, redesigned the physical workflow, and balanced the line.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Bottleneck eliminated, +12% throughput achieved, and accurate efficiency measurement enabled.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">03</div>
+                        <div class="card-title">Prepare & Analyze Value Stream Maps</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">Poor visibility of value vs. non-value activities was causing significant order delays.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Map and optimize the end-to-end work order process to improve flow.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Built Current and Future State VSMs, facilitated workshops, removed waste steps, and clarified handoffs.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">+23% on-time delivery achieved in 3 months.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">04</div>
+                        <div class="card-title">Monitor & Improve Manufacturing KPIs</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">Lack of real-time KPI visibility impacted efficiency and made overtime control difficult.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Build a centralized production KPI tracking system.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Created Power BI dashboards integrated with SAP data and established daily KPI review meetings.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Reduced overtime by 16 hrs/week and reduced QA Turn-Around-Time by 60%.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">05</div>
+                        <div class="card-title">Workstation Design & Layout</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">Warehouse layout decisions were being made based on intuition rather than data.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Enable data-driven layout and capacity planning.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Built a 3D warehouse digital twin integrated with WMS data using Three.js and AutoCAD.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Improved space visibility and supported optimized layout decisions with visual data.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">06</div>
+                        <div class="card-title">Reduce MRP Noise & Improvements</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">MRP generated 842 daily purchase suggestions, overwhelming procurement.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Reduce noise and manual effort in MRP outputs.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Optimized MRP parameters, safety stock, lead times, and exception rules.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Suggestions reduced by 83%, saving 3 hours/day per buyer.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="check-circle">07</div>
+                        <div class="card-title">Deploy Six Sigma & Training</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="card-body">
+                    <div class="content-padding">
+                        <div class="star-grid">
+                            <div class="star-row">
+                                <div class="star-label">Situation</div>
+                                <div class="star-text">Teams lacked a structured problem-solving framework, leading to recurring issues.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Task</div>
+                                <div class="star-text">Establish a Six Sigma culture and training program.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Action</div>
+                                <div class="star-text">Developed a "Learning Hub," conducted Yellow/Green Belt training, and mentored improvement projects.</div>
+                            </div>
+                            <div class="star-row">
+                                <div class="star-label">Result</div>
+                                <div class="star-text">Certified 15 employees and established a standardized project pipeline.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Ready to optimize Trench Canada's processes?</h3>
+            <div class="contact-grid">
+                <a href="mailto:selvaganesh.sundaramoorthy@example.com" class="contact-pill">
+                    ✉️ selvaganesh1997@gmail.com
+                </a>
+                <a href="tel:+1438778730" class="contact-pill">
+                    📱 +1 438 778 7300
+                </a>
+                <a href="https://linkedin.com/in/selva97" target="_blank" class="contact-pill">
+                    🔗 LinkedIn Profile
+                </a>
+                 <a href="Selva Ganesh_Sundaramoorthy_Resume_V2.docx" download class="contact-pill">
+    📄 Download Resume
+</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const header = card.querySelector('.card-header');
+                header.addEventListener('click', () => {
+                    // Optional: Close others (Accordion effect)
+                    // cards.forEach(c => {
+                    //     if (c !== card) c.classList.remove('active');
+                    // });
+
+                    // Toggle current
+                    card.classList.toggle('active');
+                });
+            });
+
+            // Smooth Scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
